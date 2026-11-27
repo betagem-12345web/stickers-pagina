@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sticker Shop — Tu mundo, tus stickers</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--bg:#10091e;--panel:#1a1030;--panel2:#23133d;--line:#4b286e;--purple:#a855f7;--pink:#ff4ca5;--cyan:#42e8f5;--yellow:#ffd84d;--text:#f7f1ff;--muted:#c0afd6;--green:#22c55e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0,#32125c 0,transparent 42%),radial-gradient(ellipse at 85% 25%,#28134d 0,transparent 40%),var(--bg);font-family:Nunito,system-ui,sans-serif;color:var(--text);overflow-x:hidden}
+body:before{content:"✦  ✧  ⋆  ✦  ✧  ⋆  ✦";position:fixed;inset:0;pointer-events:none;opacity:.12;font-size:42px;letter-spacing:60px;line-height:130px;overflow:hidden;z-index:-1}
+header{border-bottom:1px solid #4b2374;background:#110922eF;backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}
+.nav{max-width:1280px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:23px;letter-spacing:-1px;display:flex;align-items:center;gap:8px}.brand .crown{color:var(--yellow);font-size:28px;text-shadow:0 0 15px #ffca4b}
+nav{display:flex;gap:8px;margin:auto}nav button,.navbtn{border:1px solid #442268;background:#1b1031;color:white;border-radius:30px;padding:10px 17px;font-weight:800;cursor:pointer;transition:.18s}nav button.active,nav button:hover{background:linear-gradient(90deg,#8c24ed,#d02da7);border-color:#ca66ff;box-shadow:0 0 18px #a53aff50}
+.searchbox{border:1px solid #63359a;border-radius:30px;background:#1c1030;padding:10px 15px;color:white;width:min(260px,80vw);outline:none}
+.navbtn{background:linear-gradient(90deg,#8623e8,#c22b9e);border:0}
+main{max-width:1280px;margin:auto;padding:20px 16px 60px}
+.hero{position:relative;overflow:hidden;border:1px solid #7132a4;border-radius:25px;background:linear-gradient(120deg,#291045,#421a6d 45%,#251044);padding:30px 35px;display:flex;align-items:center;min-height:260px;margin-bottom:19px;box-shadow:0 15px 45px #0003}
+.hero:after{content:"✦  ✧  ✦  ⋆";position:absolute;right:20px;top:0;font-size:65px;color:#ffd64e80;letter-spacing:16px;transform:rotate(15deg)}
+.hero-text{max-width:650px;position:relative;z-index:1}.badge{display:inline-block;border:1px solid #d26cff;border-radius:30px;background:#8d33cf44;color:#f1caff;padding:7px 12px;font-size:12px;font-weight:900;letter-spacing:1px}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1;margin:15px 0 12px;letter-spacing:-2px}.hero h1 span{color:#ff55b7;text-shadow:0 0 20px #ff42b460}.hero p{max-width:490px;color:#d7c5ef;font-size:16px;line-height:1.5}.hero-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.btn{border:0;border-radius:13px;padding:12px 18px;font-weight:900;cursor:pointer;color:white}.btn-primary{background:linear-gradient(90deg,#9425ee,#dc2baf);box-shadow:0 5px 22px #a330e750}.btn-ghost{background:#ffffff0a;border:1px solid #8656af}
+.hero-art{font-size:140px;margin-left:auto;filter:drop-shadow(0 0 24px #d248ff55);transform:rotate(-7deg);padding:0 25px;z-index:1}
+.decor{position:absolute;font-size:36px;filter:drop-shadow(0 0 9px #fcd45c);animation:float 4s ease-in-out infinite}\n.dino-float{position:absolute;z-index:2;font-size:clamp(38px,6vw,72px);filter:drop-shadow(0 0 15px #7effb355);animation:dinoBounce 3.6s ease-in-out infinite;pointer-events:none}\n.dino-left{left:12px;bottom:12px;animation-delay:.4s}.dino-right{right:13px;top:18px;animation-delay:1.2s}\n.floating-star{position:absolute;z-index:0;font-size:22px;animation:twinkle 2.3s ease-in-out infinite alternate;pointer-events:none}\n@keyframes dinoBounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(5deg)}}\n@keyframes twinkle{from{opacity:.4;transform:scale(.8) rotate(-10deg)}to{opacity:1;transform:scale(1.2) rotate(12deg)}}.d1{left:5%;bottom:16px}.d2{right:8%;bottom:15px;color:#4be6ff;animation-delay:1s}.d3{right:42%;top:14px;color:#ff72c4;animation-delay:2s}@keyframes float{50%{transform:translateY(-9px) rotate(8deg)}}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 28px}.perk{display:flex;align-items:center;gap:12px;border:1px solid #48276d;background:#1b1030;border-radius:15px;padding:14px}.perk i{font-style:normal;font-size:26px}.perk strong{display:block;font-size:14px}.perk small{color:#b9a6d2}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:23px 0 14px;gap:12px}.section-head h2{font-size:26px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted)}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}.cat{border:1px solid #553079;border-radius:25px;background:#1b1030;color:#e7d8ff;padding:10px 16px;font-weight:800;cursor:pointer}.cat.selected,.cat:hover{background:linear-gradient(90deg,#9024ed,#cf2ba6);border-color:#c865f5}
+.toolbar{display:flex;gap:10px;margin:0 0 18px;flex-wrap:wrap}.toolbar input,.toolbar select{border:1px solid #4c2a70;background:#1b1030;color:white;border-radius:12px;padding:11px 13px}.toolbar input{flex:1;min-width:170px}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.product{border:1px solid #532b7a;background:linear-gradient(180deg,#21133a,#170e29);border-radius:18px;overflow:hidden;transition:.2s;box-shadow:0 5px 16px #0002}.product:hover{transform:translateY(-5px);border-color:#bd5cff;box-shadow:0 12px 28px #a53aff25}.pimg{height:180px;background:radial-gradient(circle at 50% 40%,#4c2972,#20143a);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.pimg img{width:100%;height:100%;object-fit:cover}.emoji-art{font-size:92px;filter:drop-shadow(0 4px 8px #0005)}.available{position:absolute;right:9px;top:9px;background:#18a64e;color:white;border-radius:25px;font-size:11px;padding:5px 9px;font-weight:900}.soldout{background:#747185}.pbody{padding:13px}.pbody h3{margin:0;font-size:16px}.category-label{font-size:11px;color:#ad87d4;margin-top:3px}.pmeta{display:flex;justify-content:space-between;align-items:center;margin:12px 0}.price{font-size:21px;color:var(--yellow);font-weight:900}.stock{font-size:12px;color:#b6a5d2}.whatsapp{display:block;text-decoration:none;text-align:center;background:linear-gradient(90deg,#16b85c,#00c879);color:#fff;padding:10px;border-radius:10px;font-weight:900;font-size:13px}.whatsapp.disabled{background:#6c6079;pointer-events:none}.empty{grid-column:1/-1;padding:45px;border:1px dashed #5d3782;border-radius:15px;text-align:center;color:#c7b5df}
+.info-section{border:1px solid #543078;background:#1a102e;padding:23px;border-radius:19px;margin:15px 0}.info-section h2{margin:0 0 10px}.info-section p{color:#d1c2e6;line-height:1.6}
+footer{border-top:1px solid #3b235c;margin-top:40px;padding:25px 5px;color:#bca8d6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.admin-area{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{border:1px solid #58317d;background:linear-gradient(180deg,#21133a,#180e29);border-radius:18px;padding:20px}.panel h2{margin:0 0 7px}.hint{font-size:13px;color:#bca9d5;line-height:1.5}.panel label{font-weight:800;font-size:13px;color:#e8d8ff}.panel input,.panel select{width:100%;padding:11px;border:1px solid #56327b;border-radius:10px;background:#130b22;color:white;margin:6px 0 14px;font:inherit}.panel input[type=file]{padding:9px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:10px}.submit{width:100%;background:linear-gradient(90deg,#9423ef,#d02aa6);color:white;border:0;border-radius:11px;padding:12px;font-weight:900;cursor:pointer}.stockitem{display:flex;align-items:center;gap:10px;border-bottom:1px solid #41265f;padding:10px 0}.stockitem img{width:54px;height:54px;object-fit:cover;border-radius:10px}.stockinfo{flex:1;font-size:13px}.stockinfo strong{font-size:14px}.stockactions{display:flex;gap:5px;flex-wrap:wrap}.stockactions button,.sale-button{border:0;border-radius:8px;padding:8px 9px;font-weight:900;cursor:pointer}.sale-button{background:#174a34;color:#8fffb9}.del{background:#6a203a;color:#ffc4d6}.edit{background:#48256f;color:#ead4ff}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat{background:#130b22;border:1px solid #4b286c;padding:13px;border-radius:13px}.stat small{color:#bda9d6}.stat b{display:block;font-size:22px;color:#a9ff69;margin-top:4px}
+.hidden{display:none!important}
+@media(max-width:900px){.product-grid{grid-template-columns:repeat(3,1fr)}.admin-area{grid-template-columns:1fr}.hero-art{font-size:100px}}
+@media(max-width:650px){.nav{gap:9px}.brand{font-size:20px}nav{order:3;width:100%;justify-content:center}.searchbox{flex:1;min-width:120px}.hero{padding:23px 20px;min-height:245px}.hero-art{font-size:76px;padding:0 0 0 8px}.hero h1{font-size:38px}.perks{grid-template-columns:1fr}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.pimg{height:150px}.emoji-art{font-size:76px}.pbody{padding:10px}.price{font-size:18px}.stock{font-size:10px}}
+@media(max-width:400px){.hero-art{font-size:62px}.hero h1{font-size:33px}.product-grid{gap:8px}.pimg{height:130px}}
+</style>
+
+<style>
+:root{--bg:#f8f6ff;--panel:#ffffff;--panel2:#fff;--line:#e4d8f5;--text:#322046;--muted:#7b6995;--purple:#9637ff;--pink:#ff3fb4;--cyan:#00cfe8;--yellow:#ffc928;--green:#19b85c}
+body{background:radial-gradient(ellipse at 20% 0,#f0ddff 0,transparent 42%),radial-gradient(ellipse at 85% 25%,#ffe5f4 0,transparent 40%),#fbfaff;color:var(--text)}
+body:before{opacity:.08;color:#9b44ff}
+header{background:#ffffffeb;border-bottom:1px solid #eadcfb}
+nav button,.navbtn{background:#fff;color:#5e477e;border-color:#e1cef8}
+nav button.active,nav button:hover{background:linear-gradient(90deg,#e8caff,#ffd7f1);color:#6020aa;border-color:#bd71ff;box-shadow:0 0 15px #bb68ff25}
+.searchbox{background:#fff;color:#34204b;border-color:#c9a7f3}
+.hero{border-color:#dfb7ff;background:linear-gradient(115deg,#fff4fb,#f4e9ff 50%,#e7fcff);box-shadow:0 12px 35px #a86aff14}
+.hero h1{color:#3b235a}.hero h1 span{color:#d62d9c;text-shadow:0 0 16px #ff77c222}
+.hero p{color:#6e5c85}.badge{background:#f6e7ff;color:#8233bf;border-color:#cf98ff}
+.hero:after{color:#ffb8df55}
+.perk{background:#fff;border-color:#e5d6f8;box-shadow:0 3px 14px #9e63ce0a}.perk small{color:#87719d}
+.section-head p{color:#86739a}
+.cat{background:#fff;color:#765b93;border-color:#e0c9f7}.cat.selected,.cat:hover{background:linear-gradient(90deg,#e5c8ff,#ffc9ed);border-color:#c77cff;color:#6420a5}
+.toolbar input,.toolbar select{background:#fff;color:#493060;border-color:#e0cdf5}
+.product{background:#fff;border-color:#e6d6f8;box-shadow:0 5px 16px #8853b30b}.product:hover{border-color:#c678ff;box-shadow:0 12px 28px #a53aff20}
+.pimg{background:radial-gradient(circle at 50% 40%,#f0dcff,#fff0fa)}.available{box-shadow:0 3px 8px #1d9b4520}.pbody h3{color:#392453}.category-label{color:#9b6cc2}.stock{color:#8a7a9e}
+.empty{border-color:#d7b7f5;color:#947ba9}
+footer{border-top-color:#e7d7f7;color:#866da1}
+.info-section,.panel{background:#fff;border-color:#e5d4f7;box-shadow:0 5px 20px #8e52ba0a}.info-section p,.hint{color:#806b98}
+.panel label{color:#553b74}.panel input,.panel select{background:#fff;color:#3c2855;border-color:#d8c3f1}.stat{background:#faf7ff;border-color:#e3d2f5}.stat small{color:#866e9d}.stat b{color:#13a950}
+.stockitem{border-bottom-color:#eee5f6}.stockinfo{color:#4d376b}.stockinfo .hint{color:#937da8}
+.sale-button{background:#e3ffed;color:#18804b}.del{background:#ffe3ed;color:#b51d59}.edit{background:#efe0ff;color:#7135ad}
+@media(max-width:650px){.hero{background:linear-gradient(115deg,#fff4fb,#f4e9ff 50%,#e7fcff)}}
+</style>
+
+<style id="sticker-color-only-override">
+:root{--bg:#ffffff;--panel:#ffffff;--panel2:#fff;--line:#e8d7ff;--text:#39264f;--muted:#806a99;--purple:#9637ff;--pink:#ff3fb4;--cyan:#00cfe8;--yellow:#ffc928;--green:#19b85c}
+body{background:radial-gradient(ellipse at 20% 0,#f0ddff 0,transparent 42%),radial-gradient(ellipse at 85% 25%,#ffe5f4 0,transparent 40%),#ffffff;color:var(--text)}
+header{background:#ffffffed;border-bottom-color:#eadcfb}
+nav button,.navbtn{background:#fff;color:#5e477e;border-color:#e1cef8}
+nav button.active,nav button:hover{background:linear-gradient(90deg,#e8caff,#ffd7f1);color:#6020aa;border-color:#bd71ff}
+.searchbox{background:#fff;color:#34204b;border-color:#c9a7f3}
+.hero{border-color:#dfb7ff;background:linear-gradient(115deg,#fff4fb,#f4e9ff 50%,#e7fcff)}
+.hero h1{color:#3b235a}.hero h1 span{color:#d62d9c}
+.hero p{color:#6e5c85}.badge{background:#f6e7ff;color:#8233bf;border-color:#cf98ff}
+.perk{background:#fff;border-color:#e5d6f8}.perk small{color:#87719d}
+.cat{background:#fff;color:#765b93;border-color:#e0c9f7}.cat.selected,.cat:hover{background:linear-gradient(90deg,#e5c8ff,#ffc9ed);border-color:#c77cff;color:#6420a5}
+.toolbar input,.toolbar select{background:#fff;color:#493060;border-color:#e0cdf5}
+.product{background:#fff;border-color:#e6d6f8}.product:hover{border-color:#c678ff}
+.pimg{background:radial-gradient(circle at 50% 40%,#f0dcff,#fff0fa)}
+.info-section,.panel{background:#fff;border-color:#e5d4f7}
+.panel input,.panel select{background:#fff;color:#3c2855;border-color:#d8c3f1}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header><div class="nav">
+<div class="brand"><span class="crown">♛</span> STICKER <span style="color:var(--pink)">SHOP</span></div>
+<nav><button id="shopTab" class="active" onclick="showShop()">✦ TIENDA</button><button onclick="showInfo()">⭐ INFO</button></nav>
+<input class="searchbox" id="globalSearch" placeholder="⌕ Buscar stickers..." oninput="document.getElementById('search').value=this.value;render()">
+<button class="navbtn" onclick="showShop()">🛍️ Comprar</button>
+</div></header>
+<main>
+<section id="shop">
+<div class="hero"><span class="decor d1">✦</span><span class="decor d2">✧</span><span class="decor d3">★</span>
+<div class="hero-text"><span class="badge">STICKERS ÚNICOS • FULL COLOR</span><h1>¡Tu mundo,<br><span>tus stickers!</span></h1><p>Diseños copados para darle personalidad a tus cosas. Encontrá tu favorito, elegilo y pedilo por WhatsApp.</p><div class="hero-buttons"><button class="btn btn-primary" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Ver colección ✦</button><button class="btn btn-ghost" onclick="showInfo()">Cómo comprar</button></div></div><div class="hero-art">🐲</div></div>
+<div class="perks"><div class="perk"><i>📦</i><div><strong>Stock a la vista</strong><small>Disponibilidad actualizada</small></div></div><div class="perk"><i>💬</i><div><strong>Pedidos por WhatsApp</strong><small>Fácil y directo</small></div></div><div class="perk"><i>✨</i><div><strong>Diseños con onda</strong><small>Elegí el que te representa</small></div></div></div>
+<div id="catalog"><div class="section-head"><div><h2>✦ Explorá la colección</h2><p>¿Cuál va con tu estilo?</p></div><span id="count" class="hint"></span></div>
+<div class="categories" id="categories"><button class="cat selected" data-cat="Todos" onclick="setCategory('Todos')">⭐ Todos</button><button class="cat" data-cat="Gaming" onclick="setCategory('Gaming')">🎮 Gaming</button><button class="cat" data-cat="Anime" onclick="setCategory('Anime')">👑 Anime</button><button class="cat" data-cat="Kawaii" onclick="setCategory('Kawaii')">💖 Kawaii</button><button class="cat" data-cat="Random" onclick="setCategory('Random')">💎 Random</button><button class="cat" data-cat="Otros" onclick="setCategory('Otros')">🔥 Otros</button></div>
+<div class="toolbar"><input id="search" placeholder="🔍 Buscar por nombre..." oninput="render()"><select id="sort" onchange="render()"><option value="featured">Orden: destacados</option><option value="low">Precio menor primero</option><option value="high">Precio mayor primero</option></select></div>
+<div class="product-grid" id="products"></div></div>
+</section>
+<section id="info" class="hidden"><div class="info-section"><h2>💬 ¿Cómo hacer tu pedido?</h2><p>① Explorá la colección y elegí tu sticker.<br>② Tocá <b>Comprar por WhatsApp</b> en el producto.<br>③ Se abrirá WhatsApp con el pedido listo para enviar.<br>④ Coordiná disponibilidad y entrega directamente.</p><button class="btn btn-primary" onclick="showShop()">← Volver a la tienda</button></div><div class="info-section"><h2>✨ Sobre Sticker Shop</h2><p>Diseños con onda para personalizar tus objetos. Gracias por apoyar este emprendimiento y llevar un poquito de color con vos.</p></div></section>
+<section id="panel" class="hidden"></section>\n<footer><div><b>♛ Sticker Shop</b><div>Tu estilo, en stickers ✨</div></div><div>Hecho con color y buena onda 💜 · <a href="sticker_panel_supabase.html" style="color:#a347e8;font-weight:800">Acceso al panel ↗</a></div></footer>
+</main>
+<script>
+const SUPABASE_URL='https://jynjmvbswxsmrjqgtabl.supabase.co';
+const SUPABASE_KEY='sb_publishable_eOLNXx2jn364SHNOrAkbTQ_EFm9JME4';
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const DBKEY='sticker_shop_neon_v1';let products=[],sales=[],category='Todos';
+const emojis={Gaming:'🎮',Anime:'👑',Kawaii:'💖',Random:'💎',Otros:'🔥'};
+function money(n){return '$'+Number(n||0).toLocaleString('es-AR')}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showSection(id){['shop','info','panel'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.getElementById('shopTab').classList.toggle('active',id==='shop');window.scrollTo({top:0,behavior:'smooth'});render()}
+function showShop(){showSection('shop')}function showInfo(){showSection('info')}function showPanel(){location.href='sticker_panel_supabase.html'}
+function setCategory(c){category=c;document.querySelectorAll('.cat').forEach(b=>b.classList.toggle('selected',b.dataset.cat===c));render()}
+function render(){
+ const q=(document.getElementById('search')?.value||'').toLowerCase().trim(),sort=document.getElementById('sort')?.value||'featured';
+ let arr=products.filter(p=>(category==='Todos'||p.category===category)&&String(p.name||'').toLowerCase().includes(q));
+ if(sort==='low')arr.sort((a,b)=>a.price-b.price);if(sort==='high')arr.sort((a,b)=>b.price-a.price);
+ document.getElementById('count').textContent=`${products.length} diseño${products.length===1?'':'s'}`;
+ document.getElementById('products').innerHTML=arr.length?arr.map(p=>`<article class="product"><div class="pimg">${p.image?`<img src="${p.image}" alt="${escapeHtml(p.name)}">`:`<span class="emoji-art">${emojis[p.category]||'✨'}</span>`}<span class="available ${p.qty<=0?'soldout':''}">${p.qty>0?'Disponible':'Agotado'}</span></div><div class="pbody"><h3>${escapeHtml(p.name)}</h3><div class="category-label">${emojis[p.category]||'✦'} ${escapeHtml(p.category||'Random')}</div><div class="pmeta"><span class="price">${money(p.price)}</span><span class="stock">${p.qty>0?'Stock: '+p.qty:'Sin stock'}</span></div>${p.qty>0?`<a class="whatsapp" target="_blank" rel="noopener" href="https://wa.me/${p.phone||''}?text=${encodeURIComponent('Hola! Quiero comprar el sticker '+p.name+' por '+money(p.price)+'. ¿Hay disponibilidad?')}">🟢 Comprar por WhatsApp</a>`:`<div class="whatsapp disabled">Agotado</div>`}</div></article>`).join(''):'<div class="empty">✨ Todavía no hay productos en esta categoría. Cargá stickers desde el panel ✨</div>';
+ const totalProductsEl=document.getElementById('totalProducts'),totalStockEl=document.getElementById('totalStock'),salesTotalEl=document.getElementById('salesTotal');if(totalProductsEl)totalProductsEl.textContent=products.length;if(totalStockEl)totalStockEl.textContent=products.reduce((n,p)=>n+(+p.qty||0),0);if(salesTotalEl)salesTotalEl.textContent=money(sales.reduce((n,s)=>n+(+s.price||0),0));
+ const stockListEl=document.getElementById('stockList');if(stockListEl)stockListEl.innerHTML=products.length?products.map(p=>`<div class="stockitem"><img src="${p.image||''}" alt=""><div class="stockinfo"><strong>${escapeHtml(p.name)}</strong><br>${money(p.price)} · Stock ${p.qty}<br><span class="hint">${escapeHtml(p.category)} · WhatsApp ${escapeHtml(p.phone)}</span></div></div>`).join(''):'<p class="hint">Todavía no cargaste stickers.</p>';
+}
+async function loadProducts(){const {data,error}=await supabaseClient.from('stickers').select('*').order('created_at',{ascending:false});if(error){console.error(error);document.getElementById('products').innerHTML='<div class="empty">No se pudieron cargar los stickers. Revisá la conexión con Supabase.</div>';return;}products=(data||[]).map(p=>({id:p.id,name:p.name,price:Number(p.price||0),qty:Number(p.stock||0),phone:p.phone||'',category:p.category||'Random',image:p.image_url||''}));render()}
+loadProducts();
+supabaseClient.channel('public-stickers-store').on('postgres_changes',{event:'*',schema:'public',table:'stickers'},()=>loadProducts()).subscribe();
+</script>
+</body></html>
